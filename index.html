@@ -2,573 +2,809 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-  <link rel="stylesheet" href="styles.css"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Merienda:wght@300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Cursive:wght@400..700&family=Merienda:wght@300..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <title>Riyanka Sarkar Portfolio</title>
-  
-  <script type="module">
-  import { init, send } from 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm';
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Riyanka Sarkar — Full Stack, Frontend & React Developer crafting scalable, responsive, and cinematically dynamic web applications." />
+  <title>Riyanka Sarkar — Portfolio</title>
 
-  // ✅ Initialize with your public key
-  init('moruyCh0lDqn5a48s');
-
-  document.getElementById("contact-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-
-    const title = document.querySelector('input[name="title"]').value.trim();
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    const nameRegex = /^[A-Za-z\s]+$/;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-    if (!title || !name || !email || !message) {
-      alert("All fields are mandatory.");
-      return;
-    }
-
-    if (!nameRegex.test(name)) {
-      alert("Name should contain only alphabets.");
-      return;
-    }
-
-    if (!emailRegex.test(email)) {
-      alert("Please enter a valid email.");
-      return;
-    }
-
-    // ✅ Send email
-    send("service_t5j39sp", "template_km2b8jt", {
-      title,
-      name,
-      email,
-      message
-    })
-    .then(() => {
-      alert("Message sent successfully!");
-      document.getElementById("contact-form").reset();
-    })
-    .catch((error) => {
-      console.error("EmailJS Error:", error);
-      alert("Failed to send message. Try again.");
-    });
-  });
-</script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Merienda:wght@600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<style>
-  @keyframes slideUpFade {
-    0% {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    100% {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-</style>
 <body>
+  <!-- CINEMATIC OPENING CURTAIN -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-panel preloader-panel--top"></div>
+    <div class="preloader-panel preloader-panel--bottom"></div>
+    <div class="preloader-center">
+      <img src="img/logo.png" alt="" class="preloader-logo" />
+      <div class="preloader-bar"><span></span></div>
+      <span class="preloader-label mono">INITIALIZING EXPERIENCE</span>
+    </div>
+  </div>
+
+  <!-- CINEMATIC AMBIENT LAYERS -->
+  <div class="cinema-bg" aria-hidden="true">
+    <div class="cinema-bg-image" id="bgParallax"></div>
+    <div class="cinema-vignette"></div>
+    <div class="cinema-glow cinema-glow--amber"></div>
+    <div class="cinema-glow cinema-glow--cyan"></div>
+    <div class="cinema-grain"></div>
+    <canvas id="cinema-canvas"></canvas>
+  </div>
+
+  <!-- CURSOR SPOTLIGHT & PRECISION CURSOR (Desktop) -->
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true">
+    <span class="cursor-label mono" id="cursorLabel"></span>
+  </div>
+
+  <!-- CHAPTER PROGRESS RAIL (Desktop) -->
+  <aside class="chapter-rail" aria-label="Section navigation">
+    <a href="#Home" class="chapter-dot active" data-section="Home" aria-label="Home"><span class="chapter-tip mono">00 · Home</span></a>
+    <a href="#about" class="chapter-dot" data-section="about" aria-label="About"><span class="chapter-tip mono">01 · About</span></a>
+    <a href="#skills" class="chapter-dot" data-section="skills" aria-label="Skills"><span class="chapter-tip mono">02 · Skills</span></a>
+    <a href="#Experience" class="chapter-dot" data-section="Experience" aria-label="Experience"><span class="chapter-tip mono">03 · Experience</span></a>
+    <a href="#projects" class="chapter-dot" data-section="projects" aria-label="Projects"><span class="chapter-tip mono">04 · Projects</span></a>
+    <a href="#contact" class="chapter-dot" data-section="contact" aria-label="Contact"><span class="chapter-tip mono">05 · Contact</span></a>
+  </aside>
+
+  <!-- SCROLL PROGRESS BEAM -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- NAVBAR -->
-    <nav class="navbar" id="navbar">
-      <div class="navbar-container">
-        <div class="logo">
-          <img src="img/logo.png" alt="Logo" />
-        </div>
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="#Home" class="logo" aria-label="Riyanka Sarkar Home">
+        <img src="img/logo.png" alt="Riyanka Sarkar Logo" />
+      </a>
 
-        <div class="menu-toggle" id="menuToggle">&#9776;</div>
-
+      <nav aria-label="Primary navigation">
         <ul class="nav-menu" id="navMenu">
-          <li><a href="#Home">Home</a></li>
+          <span class="nav-slider" id="navSlider" aria-hidden="true"></span>
+          <li><a href="#Home" class="active">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#Experience">Experience</a></li>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
-      </div>
-    </nav>
+      </nav>
 
+      <a href="#contact" class="nav-cta">Let's Talk</a>
 
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
 
-
-  <!-- MAIN SECTION -->
-  <section id="Home" class="Home">
-    <div class="banner">
-      <div class="Main-section">
-        <div class="info">
-          <div class="name">
-            <h2 style="
-              animation: slideUpFade 1s ease-out forwards;
-              opacity: 0;
-              transform: translateY(30px);
-            ">
-              Hi, I'm Riyanka Sarkar
-            </h2>
+  <main>
+    <!-- HERO / OPENING TITLE CARD -->
+    <section id="Home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-eyebrow reveal-hero" style="--d: 0.05s">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Available for Opportunities</span>
+            <span class="eyebrow-sep">/</span>
+            <span class="mono">Kolkata, IN</span>
+            <span class="eyebrow-sep">·</span>
+            <span class="mono live-clock" id="liveClock">--:--:-- IST</span>
           </div>
-          <div class="highlight-title" id="animatedTitle">.NET Developer</div>
-            <a href="https://drive.google.com/file/d/1Nx0pmspzTYh3866L13Py97X8DpGLcl3v/view?usp=drive_link" download="Your Name CV.pdf">
-              <button class="download-btn">Download CV</button>
+
+          <h1 class="hero-title reveal-hero" style="--d: 0.16s">
+            <span class="hero-greeting">Hi, I'm</span>
+            <span class="hero-name">Riyanka Sarkar</span>
+          </h1>
+
+          <div class="hero-role-wrap reveal-hero" style="--d: 0.28s">
+            <span class="role-prefix mono">&lt;</span>
+            <div class="highlight-title" id="animatedTitle" aria-live="polite">Full Stack Developer</div>
+            <span class="role-prefix mono">/&gt;</span>
+          </div>
+
+          <p class="hero-sub reveal-hero" style="--d: 0.38s">
+            MCA graduate &amp; full-stack web developer crafting scalable, responsive, and user-centric digital experiences with ASP.NET, C++, React, and cloud technologies.
+          </p>
+
+          <div class="hero-actions reveal-hero" style="--d: 0.48s">
+            <a href="https://drive.google.com/file/d/14J-JCwk_2VmUX-NcY4SkQ4DOK_4g7Coq/view?usp=drive_link" download="Riyanka Sarkar CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic">
+              <i class="fa-solid fa-download"></i>
+              <span>Download CV</span>
+              <span class="btn-sheen" aria-hidden="true"></span>
+            </a>
+            <a href="#projects" class="btn btn-ghost magnetic">
+              <span>Explore Work</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="hero-socials reveal-hero" style="--d: 0.58s">
+            <a href="https://www.linkedin.com/in/riyanka-sarkar-9473901b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/riyankasarkar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:msriyankasarkar@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://www.instagram.com/ms.artexplorer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal-hero" style="--d: 0.22s">
+          <div class="orbital-stage" id="heroTilt">
+            <div class="orbital-ring orbital-ring--outer" aria-hidden="true"></div>
+            <div class="orbital-ring orbital-ring--inner" aria-hidden="true"></div>
+            <div class="orbital-glow" aria-hidden="true"></div>
+
+            <div class="profile-frame">
+              <img src="img/Profile.jpg" alt="Riyanka Sarkar portrait" class="profile-img" />
+              <div class="profile-sheen" aria-hidden="true"></div>
+            </div>
+
+            <div class="orbit-chip orbit-chip--1" aria-hidden="true">
+              <img src="img/Project Icons/tailwindcss.png" alt="" />
+              <span>Tailwind CSS</span>
+            </div>
+            <div class="orbit-chip orbit-chip--2" aria-hidden="true">
+              <img src="img/Project Icons/React.png" alt="" />
+              <span>React</span>
+            </div>
+            <div class="orbit-chip orbit-chip--3" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">
+                <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#00599C"/>
+                <path d="M57,17.5 L57,46.5 L32,61 L32,32 Z" fill="#004482" opacity="0.55"/>
+                <path d="M32,16 A16,16 0 1,0 32,48 A16,16 0 0,0 45.2,41 L38.5,37 A8.5,8.5 0 1,1 32,23.5 A8.5,8.5 0 0,1 38.5,27 L45.2,23 A16,16 0 0,0 32,16 Z" fill="#FFFFFF"/>
+                <path d="M40.5,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z M48.8,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z" fill="#FFFFFF"/>
+              </svg>
+              <span>C++</span>
+            </div>
+            <div class="orbit-chip orbit-chip--4" aria-hidden="true">
+              <img src="img/Project Icons/Firebase.png" alt="" />
+              <span>Firebase</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="mono">SCROLL</span>
+        <span class="scroll-cue-line"></span>
+        <i class="fa fa-angle-double-down"></i>
+      </a>
+    </section>
+
+    <!-- INFINITE TECH MARQUEE -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span><img src="img/Project Icons/asp.png" alt="" />ASP.NET</span>
+          <span><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#00599C"/><path d="M57,17.5 L57,46.5 L32,61 L32,32 Z" fill="#004482" opacity="0.55"/><path d="M32,16 A16,16 0 1,0 32,48 A16,16 0 0,0 45.2,41 L38.5,37 A8.5,8.5 0 1,1 32,23.5 A8.5,8.5 0 0,1 38.5,27 L45.2,23 A16,16 0 0,0 32,16 Z" fill="#FFFFFF"/><path d="M40.5,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z M48.8,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z" fill="#FFFFFF"/></svg>C++</span>
+          <span><img src="img/Project Icons/React.png" alt="" />React</span>
+          <span><img src="img/Project Icons/js.png" alt="" />JavaScript</span>
+          <span><img src="img/Project Icons/html.png" alt="" />HTML5</span>
+          <span><img src="img/Project Icons/css.png" alt="" />CSS3</span>
+          <span><img src="img/Project Icons/Bootstrap.png" alt="" />Bootstrap</span>
+          <span><img src="img/Project Icons/php.png" alt="" />PHP</span>
+          <span><img src="img/Project Icons/Mysql.png" alt="" />MySQL</span>
+          <span><img src="img/Project Icons/Firebase.png" alt="" />Firebase</span>
+          <span><img src="img/Project Icons/java.png" alt="" />Java</span>
+          <span><img src="img/Project Icons/Git.png" alt="" />Git</span>
+        </div>
+        <div class="marquee-group">
+          <span><img src="img/Project Icons/asp.png" alt="" />ASP.NET</span>
+          <span><svg viewBox="0 0 64 64" width="24" height="24" aria-hidden="true"><polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#00599C"/><path d="M57,17.5 L57,46.5 L32,61 L32,32 Z" fill="#004482" opacity="0.55"/><path d="M32,16 A16,16 0 1,0 32,48 A16,16 0 0,0 45.2,41 L38.5,37 A8.5,8.5 0 1,1 32,23.5 A8.5,8.5 0 0,1 38.5,27 L45.2,23 A16,16 0 0,0 32,16 Z" fill="#FFFFFF"/><path d="M40.5,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z M48.8,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z" fill="#FFFFFF"/></svg>C++</span>
+          <span><img src="img/Project Icons/React.png" alt="" />React</span>
+          <span><img src="img/Project Icons/js.png" alt="" />JavaScript</span>
+          <span><img src="img/Project Icons/html.png" alt="" />HTML5</span>
+          <span><img src="img/Project Icons/css.png" alt="" />CSS3</span>
+          <span><img src="img/Project Icons/Bootstrap.png" alt="" />Bootstrap</span>
+          <span><img src="img/Project Icons/php.png" alt="" />PHP</span>
+          <span><img src="img/Project Icons/Mysql.png" alt="" />MySQL</span>
+          <span><img src="img/Project Icons/Firebase.png" alt="" />Firebase</span>
+          <span><img src="img/Project Icons/java.png" alt="" />Java</span>
+          <span><img src="img/Project Icons/Git.png" alt="" />Git</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="section about">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-index mono">01 / PROFILE</span>
+          <h2 class="section-title">About <span class="text-gradient">Me</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story glass-panel spotlight-card" data-reveal="left">
+            <p class="about-lead">
+              Building <span class="accent-amber">scalable</span>, responsive, and <span class="accent-cyan">user-centric</span> web applications with precision and creative craft.
+            </p>
+            <p class="about-body">
+              Passionate web developer with a Master's in Computer Applications from Techno Main Salt Lake (2023–2025) and a Bachelor's from The Heritage Academy. I've gained hands-on experience through internships at CodeClause and GEMA, and strengthened my cloud expertise through the Google Cloud Arcade program. With a solid foundation in real-world web development using ASP.NET, C++, and modern web technologies, I focus on building scalable, responsive, and user-centric applications. Driven by curiosity and a commitment to clean, efficient code, I strive to create seamless and impactful digital experiences.
+            </p>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat-card glass-panel spotlight-card" data-reveal="up" style="--rd: 0.08s">
+              <div class="stat-value"><span class="counter" data-target="6">6</span><span class="stat-plus">+</span></div>
+              <div class="stat-label">Featured Projects</div>
+              <div class="stat-sub mono">3D · Full-Stack · Cloud</div>
+            </div>
+            <div class="stat-card glass-panel spotlight-card" data-reveal="up" style="--rd: 0.16s">
+              <div class="stat-value"><span class="counter" data-target="4">4</span></div>
+              <div class="stat-label">Programs &amp; Internships</div>
+              <div class="stat-sub mono">GCP · CodeClause · GEMA</div>
+            </div>
+            <div class="stat-card glass-panel spotlight-card" data-reveal="up" style="--rd: 0.24s">
+              <div class="stat-value stat-value--text">MCA</div>
+              <div class="stat-label">Techno Main Salt Lake</div>
+              <div class="stat-sub mono">2023 – 2025</div>
+            </div>
+            <div class="stat-card glass-panel spotlight-card" data-reveal="up" style="--rd: 0.32s">
+              <div class="stat-value stat-value--text accent-cyan-text">GCP</div>
+              <div class="stat-label">Google Cloud Arcade</div>
+              <div class="stat-sub mono">Champion Milestone</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section id="skills" class="section skills">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-index mono">02 / ARSENAL</span>
+          <h2 class="section-title">Technical <span class="text-gradient">Skills</span></h2>
+          <p class="section-subtitle">Highlighting my technical skills and expertise gained from a range of projects and experiences</p>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card glass-panel spotlight-card tilt-card" data-reveal="up" style="--rd: 0.05s">
+            <div class="skill-card-head">
+              <div class="skill-medallion">
+                <img src="img/Project Icons/React-Head.png" alt="Frontend icon" />
+              </div>
+              <div>
+                <span class="skill-tag mono">UI / UX</span>
+                <h3>Frontend</h3>
+              </div>
+            </div>
+            <ul class="skill-chips">
+              <li><img src="img/Project Icons/html.png" alt="" /><span>HTML</span></li>
+              <li><img src="img/Project Icons/css.png" alt="" /><span>CSS</span></li>
+              <li><img src="img/Project Icons/js.png" alt="" /><span>JavaScript</span></li>
+              <li><img src="img/Project Icons/React.png" alt="" /><span>React</span></li>
+              <li><img src="img/Project Icons/Bootstrap.png" alt="" /><span>Bootstrap</span></li>
+              <li><img src="img/Project Icons/tailwindcss.png" alt="" /><span>Tailwind CSS</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel spotlight-card tilt-card" data-reveal="up" style="--rd: 0.12s">
+            <div class="skill-card-head">
+              <div class="skill-medallion">
+                <img src="img/Project Icons/big_asp.png" alt="Backend icon" />
+              </div>
+              <div>
+                <span class="skill-tag mono">SERVER &amp; DATA</span>
+                <h3>Backend</h3>
+              </div>
+            </div>
+            <ul class="skill-chips">
+              <li><img src="img/Project Icons/asp.png" alt="" /><span>ASP.NET</span></li>
+              <li>
+                <svg class="skill-svg-icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+                  <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#00599C"/>
+                  <path d="M57,17.5 L57,46.5 L32,61 L32,32 Z" fill="#004482" opacity="0.55"/>
+                  <path d="M32,16 A16,16 0 1,0 32,48 A16,16 0 0,0 45.2,41 L38.5,37 A8.5,8.5 0 1,1 32,23.5 A8.5,8.5 0 0,1 38.5,27 L45.2,23 A16,16 0 0,0 32,16 Z" fill="#FFFFFF"/>
+                  <path d="M40.5,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z M48.8,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z" fill="#FFFFFF"/>
+                </svg>
+                <span>C++</span>
+              </li>
+              <li><img src="img/Project Icons/php.png" alt="" /><span>PHP</span></li>
+              <li><img src="img/Project Icons/Mysql.png" alt="" /><span>MySQL</span></li>
+              <li><img src="img/Project Icons/Firebase.png" alt="" /><span>Firebase</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel spotlight-card tilt-card" data-reveal="up" style="--rd: 0.19s">
+            <div class="skill-card-head">
+              <div class="skill-medallion">
+                <img src="img/Project Icons/Java-Head.png" alt="Languages icon" />
+              </div>
+              <div>
+                <span class="skill-tag mono">CORE</span>
+                <h3>Languages</h3>
+              </div>
+            </div>
+            <ul class="skill-chips">
+              <li><img src="img/Project Icons/java.png" alt="" /><span>Java</span></li>
+              <li>
+                <svg class="skill-svg-icon" viewBox="0 0 64 64" width="24" height="24" aria-hidden="true">
+                  <polygon points="32,3 57,17.5 57,46.5 32,61 7,46.5 7,17.5" fill="#00599C"/>
+                  <path d="M57,17.5 L57,46.5 L32,61 L32,32 Z" fill="#004482" opacity="0.55"/>
+                  <path d="M32,16 A16,16 0 1,0 32,48 A16,16 0 0,0 45.2,41 L38.5,37 A8.5,8.5 0 1,1 32,23.5 A8.5,8.5 0 0,1 38.5,27 L45.2,23 A16,16 0 0,0 32,16 Z" fill="#FFFFFF"/>
+                  <path d="M40.5,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z M48.8,30.5 h2.2 v-2.2 h2.2 v2.2 h2.2 v2.2 h-2.2 v2.2 h-2.2 v-2.2 h-2.2 z" fill="#FFFFFF"/>
+                </svg>
+                <span>C++</span>
+              </li>
+              <li><img src="img/Project Icons/js.png" alt="" /><span>JavaScript</span></li>
+              <li><img src="img/Project Icons/php.png" alt="" /><span>PHP</span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card glass-panel spotlight-card tilt-card" data-reveal="up" style="--rd: 0.26s">
+            <div class="skill-card-head">
+              <div class="skill-medallion">
+                <img src="img/Project Icons/Github-Head.png" alt="Tools icon" />
+              </div>
+              <div>
+                <span class="skill-tag mono">WORKFLOW</span>
+                <h3>Tools</h3>
+              </div>
+            </div>
+            <ul class="skill-chips">
+              <li><img src="img/Project Icons/Git.png" alt="" /><span>Git</span></li>
+              <li><img src="img/Project Icons/Github.png" alt="" /><span>GitHub</span></li>
+              <li><img src="img/Project Icons/vercel.png" alt="" /><span>Vercel</span></li>
+              <li><img src="img/Project Icons/icons8-github-copilot-96.png" alt="" /><span>GitHub Copilot</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="Experience" class="section experience">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-index mono">03 / JOURNEY</span>
+          <h2 class="section-title">Experience</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-progress" id="timelineProgress"></div>
+          </div>
+
+          <article class="timeline-item" data-reveal="left">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel spotlight-card">
+              <div class="timeline-head">
+                <div class="org-logo">
+                  <img src="img/Project Icons/Google-Cloud.png" alt="Google Cloud logo" />
+                </div>
+                <div>
+                  <span class="timeline-date mono">Jun '25 – Dec '25</span>
+                  <h3>Google Cloud Arcade</h3>
+                </div>
+              </div>
+              <ul class="timeline-list">
+                <li>Participated in the Google Cloud Arcade program 2025.</li>
+                <li>Achieved the Champion Milestone in Google Cloud Arcade.</li>
+                <li>Earned 100+ points in the season.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-reveal="right">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel spotlight-card">
+              <div class="timeline-head">
+                <div class="org-logo">
+                  <img src="img/Project Icons/CC-logo.png" alt="CodeClause logo" />
+                </div>
+                <div>
+                  <span class="timeline-date mono">Mar '25 – Apr '25</span>
+                  <h3>CodeClause PVT LTD</h3>
+                </div>
+              </div>
+              <ul class="timeline-list">
+                <li>Completed an internship as a Web Developer at CodeClause.</li>
+                <li>Delivered all assigned projects with punctuality and dedication.</li>
+                <li>Received Certificate and Letter of Recommendation upon completion.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-reveal="left">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel spotlight-card">
+              <div class="timeline-head">
+                <div class="org-logo">
+                  <img src="img/Project Icons/Google-Cloud.png" alt="Google Cloud logo" />
+                </div>
+                <div>
+                  <span class="timeline-date mono">Jun '24 – Dec '24</span>
+                  <h3>Google Cloud Arcade</h3>
+                </div>
+              </div>
+              <ul class="timeline-list">
+                <li>Participated in the Google Cloud Arcade program 2024.</li>
+                <li>Achieved the Standard Milestone in Google Cloud Arcade.</li>
+                <li>Developed hands-on skills across Google Cloud Platform technologies.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="timeline-item" data-reveal="right">
+            <div class="timeline-node" aria-hidden="true"></div>
+            <div class="timeline-card glass-panel spotlight-card">
+              <div class="timeline-head">
+                <div class="org-logo">
+                  <img src="img/Project Icons/gema.jpg" alt="GEMA logo" />
+                </div>
+                <div>
+                  <span class="timeline-date mono">May '24 – Jun '24</span>
+                  <h3>GEMA</h3>
+                </div>
+              </div>
+              <ul class="timeline-list">
+                <li>Joined as a Web Designer Intern.</li>
+                <li>Gained hands-on experience with modern web development techniques and UI craft.</li>
+                <li>Enhanced website design and user experience through collaborative UI development.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="section projects">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-index mono">04 / SHOWCASE</span>
+          <h2 class="section-title">Featured <span class="text-gradient">Projects</span></h2>
+          <p class="section-subtitle">Selected builds spanning invoicing dashboards, e-commerce, secure file sharing, and booking platforms</p>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="project-filters" id="projectFilters" data-reveal="up" role="tablist" aria-label="Filter projects">
+          <span class="filter-slider" id="filterSlider" aria-hidden="true"></span>
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All <span class="mono">06</span></button>
+          <button class="filter-btn" data-filter="react-3d" role="tab" aria-selected="false">React &amp; 3D <span class="mono">01</span></button>
+          <button class="filter-btn" data-filter="react-cloud" role="tab" aria-selected="false">React &amp; Cloud <span class="mono">01</span></button>
+          <button class="filter-btn" data-filter="php-mysql" role="tab" aria-selected="false">PHP &amp; MySQL <span class="mono">04</span></button>
+        </div>
+
+        <div class="project-list-wrap">
+          <!-- Project 01 -->
+          <article class="project-card glass-panel spotlight-card" data-category="react-3d" data-reveal="up">
+            <span class="project-index mono" aria-hidden="true">01</span>
+            <div class="project-media" role="button" tabindex="0" data-lightbox="img/Project-SS/The_Silent_Sanctuary.png" data-caption="The Silent Sanctuary — Cinematic 3D Website" aria-label="Preview The Silent Sanctuary screenshot">
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url mono">the-silent-sanctuary · 3D</span>
+                <span class="browser-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </div>
+              <div class="project-img-wrap">
+                <img src="img/Project-SS/The_Silent_Sanctuary.png" alt="The Silent Sanctuary 3D monastery screenshot" loading="lazy" />
+                <div class="img-overlay-hint mono"><i class="fa-solid fa-magnifying-glass-plus"></i> View Preview</div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta mono">FEATURED · 3D EXPERIENCE</div>
+              <h3>The Silent Sanctuary | Cinematic 3D Website</h3>
+              <div class="tech-badges">
+                <span><img src="img/Project Icons/React.png" alt="" />React</span>
+                <span><i class="fa-solid fa-cube badge-fa"></i>Three.js</span>
+                <span><i class="fa-solid fa-layer-group badge-fa"></i>React Three Fiber</span>
+                <span><i class="fa-solid fa-wand-magic-sparkles badge-fa"></i>GSAP</span>
+              </div>
+              <ul class="project-features">
+                <li>Developed an immersive Japanese monastery experience using React, Three.js, React Three Fiber, and GSAP</li>
+                <li>Features interactive 3D environments, scroll-driven camera transitions, ambient audio, and responsive design</li>
+                <li>Optimized rendering performance with adaptive quality settings and deployed using GitHub Pages</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://riyankasarkar.github.io/japanese-monastery/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic">
+                  <i class="fa-solid fa-up-right-from-square"></i>
+                  <span>Live View</span>
+                </a>
+                <a href="https://github.com/riyankasarkar/japanese-monastery" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  <i class="fa-brands fa-github"></i>
+                  <span>Source Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card glass-panel spotlight-card project-card--reverse" data-category="react-cloud" data-reveal="up">
+            <span class="project-index mono" aria-hidden="true">02</span>
+            <div class="project-media" role="button" tabindex="0" data-lightbox="img/Project-SS/QuickInvo.png" data-caption="QuickInvo — Dynamic Invoice Management App" aria-label="Preview QuickInvo screenshot">
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url mono">quickinvo.web.app</span>
+                <span class="browser-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </div>
+              <div class="project-img-wrap">
+                <img src="img/Project-SS/QuickInvo.png" alt="QuickInvo dashboard screenshot" loading="lazy" />
+                <div class="img-overlay-hint mono"><i class="fa-solid fa-magnifying-glass-plus"></i> View Preview</div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta mono">FEATURED · LIVE DEMO</div>
+              <h3>QuickInvo — Dynamic App</h3>
+              <div class="tech-badges">
+                <span><img src="img/Project Icons/React.png" alt="" />React</span>
+                <span><img src="img/Project Icons/Firebase.png" alt="" />Firebase</span>
+                <span><img src="img/Project Icons/Firebase.png" alt="" />Firebase Hosting</span>
+              </div>
+              <ul class="project-features">
+                <li>Phone &amp; email authentication with Firebase</li>
+                <li>Create and manage invoices seamlessly</li>
+                <li>Export invoices as downloadable PDFs</li>
+                <li>Dashboard with business insights using Recharts</li>
+                <li>User-specific data storage with Firestore integration</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://invoice-app-8c9f3.web.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic">
+                  <i class="fa-solid fa-up-right-from-square"></i>
+                  <span>Live View</span>
+                </a>
+                <a href="https://github.com/riyankasarkar/quickInvo" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  <i class="fa-brands fa-github"></i>
+                  <span>View Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-card glass-panel spotlight-card" data-category="php-mysql" data-reveal="up">
+            <span class="project-index mono" aria-hidden="true">03</span>
+            <div class="project-media" role="button" tabindex="0" data-lightbox="img/Project-SS/shoeswap.png" data-caption="ShoeSwap — Shoe Reselling Platform" aria-label="Preview ShoeSwap screenshot">
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url mono">shoeswap.free.nf</span>
+                <span class="browser-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </div>
+              <div class="project-img-wrap">
+                <img src="img/Project-SS/shoeswap.png" alt="ShoeSwap platform screenshot" loading="lazy" />
+                <div class="img-overlay-hint mono"><i class="fa-solid fa-magnifying-glass-plus"></i> View Preview</div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta mono">E-COMMERCE · LIVE DEMO</div>
+              <h3>ShoeSwap — Shoe Reselling Platform</h3>
+              <div class="tech-badges">
+                <span><img src="img/Project Icons/Bootstrap.png" alt="" />Bootstrap</span>
+                <span><img src="img/Project Icons/js.png" alt="" />JavaScript</span>
+                <span><img src="img/Project Icons/Mysql.png" alt="" />MySQL</span>
+                <span><img src="img/Project Icons/php.png" alt="" />PHP</span>
+              </div>
+              <ul class="project-features">
+                <li>Registration and login functionalities for both sellers and buyers</li>
+                <li>Sellers can monitor and manage stocks and pending orders</li>
+                <li>Buyers can purchase products and track order history &amp; delivery status</li>
+                <li>Automated safeguards preventing inappropriate or explicit image uploads</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://shoeswap.free.nf/?i=1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm magnetic">
+                  <i class="fa-solid fa-up-right-from-square"></i>
+                  <span>Live View</span>
+                </a>
+                <a href="https://github.com/riyankasarkar/shoeswap-latest" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  <i class="fa-brands fa-github"></i>
+                  <span>View Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="project-card glass-panel spotlight-card project-card--reverse" data-category="php-mysql" data-reveal="up">
+            <span class="project-index mono" aria-hidden="true">04</span>
+            <div class="project-media" role="button" tabindex="0" data-lightbox="img/Project-SS/DropWise.png" data-caption="DropWise — Secure File Uploading Platform" aria-label="Preview DropWise screenshot">
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url mono">github.com / dropwise</span>
+                <span class="browser-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </div>
+              <div class="project-img-wrap">
+                <img src="img/Project-SS/DropWise.png" alt="DropWise file sharing platform screenshot" loading="lazy" />
+                <div class="img-overlay-hint mono"><i class="fa-solid fa-magnifying-glass-plus"></i> View Preview</div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta mono">SECURITY · CODECLAUSE</div>
+              <h3>DropWise — File Uploading Platform</h3>
+              <div class="tech-badges">
+                <span><img src="img/Project Icons/Bootstrap.png" alt="" />Bootstrap</span>
+                <span><img src="img/Project Icons/js.png" alt="" />JavaScript</span>
+                <span><img src="img/Project Icons/Mysql.png" alt="" />MySQL</span>
+                <span><img src="img/Project Icons/php.png" alt="" />PHP</span>
+              </div>
+              <ul class="project-features">
+                <li>Securely share files with unique links and password protection</li>
+                <li>Set expiry dates to restrict access after a specified period</li>
+                <li>Supports various file types, including images and documents</li>
+                <li>Built with a clean and responsive Bootstrap UI</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/riyankasarkar/CodeClauseInternship_-File-Sharing-Platform" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  <i class="fa-brands fa-github"></i>
+                  <span>View Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 05 -->
+          <article class="project-card glass-panel spotlight-card" data-category="php-mysql" data-reveal="up">
+            <span class="project-index mono" aria-hidden="true">05</span>
+            <div class="project-media" role="button" tabindex="0" data-lightbox="img/Project-SS/vacation-rental.png" data-caption="Vacation Rental — Hotel Booking System" aria-label="Preview Vacation Rental screenshot">
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url mono">github.com / vacation-rental</span>
+                <span class="browser-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </div>
+              <div class="project-img-wrap">
+                <img src="img/Project-SS/vacation-rental.png" alt="Vacation Rental booking system screenshot" loading="lazy" />
+                <div class="img-overlay-hint mono"><i class="fa-solid fa-magnifying-glass-plus"></i> View Preview</div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta mono">BOOKING SYSTEM</div>
+              <h3>Vacation Rental — Hotel Booking System</h3>
+              <div class="tech-badges">
+                <span><img src="img/Project Icons/Bootstrap.png" alt="" />Bootstrap</span>
+                <span><img src="img/Project Icons/js.png" alt="" />JavaScript</span>
+                <span><img src="img/Project Icons/Mysql.png" alt="" />MySQL</span>
+                <span><img src="img/Project Icons/php.png" alt="" />PHP</span>
+              </div>
+              <ul class="project-features">
+                <li>Users can create and manage personal profiles</li>
+                <li>Two-Step Verification for enhanced account security</li>
+                <li>Supports uploading and managing images and documents</li>
+                <li>Real-time booking management with live status &amp; room availability</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/riyankasarkar/Vacation-Rental" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  <i class="fa-brands fa-github"></i>
+                  <span>View Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 06 -->
+          <article class="project-card glass-panel spotlight-card project-card--reverse" data-category="php-mysql" data-reveal="up">
+            <span class="project-index mono" aria-hidden="true">06</span>
+            <div class="project-media" role="button" tabindex="0" data-lightbox="img/Project-SS/MusicMate (1).png" data-caption="MusicMate — Responsive Music Player" aria-label="Preview MusicMate screenshot">
+              <div class="browser-chrome">
+                <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="browser-url mono">github.com / musicmate</span>
+                <span class="browser-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </div>
+              <div class="project-img-wrap">
+                <img src="img/Project-SS/MusicMate (1).png" alt="MusicMate player screenshot" loading="lazy" />
+                <div class="img-overlay-hint mono"><i class="fa-solid fa-magnifying-glass-plus"></i> View Preview</div>
+              </div>
+            </div>
+
+            <div class="project-info">
+              <div class="project-meta mono">MEDIA APP · CODECLAUSE</div>
+              <h3>MusicMate — Music Player</h3>
+              <div class="tech-badges">
+                <span><img src="img/Project Icons/wordpress.png" alt="" />WordPress</span>
+                <span><img src="img/Project Icons/js.png" alt="" />JavaScript</span>
+                <span><img src="img/Project Icons/Mysql.png" alt="" />MySQL</span>
+                <span><img src="img/Project Icons/php.png" alt="" />PHP</span>
+              </div>
+              <ul class="project-features">
+                <li>Play, pause, and skip tracks effortlessly</li>
+                <li>Create custom playlists and control volume</li>
+                <li>Fully responsive design across desktop and mobile</li>
+                <li>Streamlined, easy installation workflow</li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/riyankasarkar/CodeClauseInternship_Music-Player" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm magnetic">
+                  <i class="fa-brands fa-github"></i>
+                  <span>View Code</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="section contact">
+      <div class="container">
+        <div class="section-header" data-reveal="up">
+          <span class="section-index mono">05 / CONNECT</span>
+          <h2 class="section-title">Contact <span class="text-gradient">Me</span></h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-intro" data-reveal="left">
+            <h3 class="contact-headline">Let's build something <span class="accent-amber">remarkable</span> together.</h3>
+            <p class="contact-copy">
+              Have a project idea, internship, full-time opportunity, or just want to say hello? Drop a message and I'll get back to you promptly.
+            </p>
+
+            <a href="mailto:msriyankasarkar@gmail.com" class="contact-email-card glass-panel spotlight-card">
+              <div class="email-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <span class="mono email-label">DIRECT EMAIL</span>
+                <span class="email-addr">msriyankasarkar@gmail.com</span>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square email-arrow"></i>
             </a>
 
-        </div>
-        <div class="profile">
-          <div class="profile-circle">
-            <img src="img/Profile.jpg" alt="Profile" class="profile-img" />
-          </div>
-        </div>
-        
-      </div>
-    </div>
-  
-  </section>
-    <div class="linear__icon">
-        <i class="fa fa-angle-double-down"></i>
-    </div>
-    <!---------------------------About----------------------------------->
-    <Section id="about" class="about">
-      <div class="about-wrapper">
-        <div class="heading">
-          <h1>About</h1>
-          <hr style="border: 1px solid #FFCB61; width: 10%;" />
-        </div>
-        <div class="about-details">
-          <p style=" font-size: 20px;">Passionate web developer with a Master's in Computer Applications from Techno Main Salt Lake (2023–2025) and a Bachelor's from The Heritage Academy. I've gained hands-on experience through internships at CodeClause and GEMA, and strengthened my cloud expertise through the Google Cloud Arcade program. With a solid foundation in real-world web development using ASP.NET, C#, and modern web technologies, I focus on building scalable, responsive, and user-centric applications. Driven by curiosity and a commitment to clean, efficient code, I strive to create seamless and impactful digital experiences.</p>
-        </div>
-      </div>
-    </Section>
-    <br><br><br><br>
-    <hr style="border: 1px solid #FFCB61;margin-top: 32px; width: 50%; margin: 20px auto;" />
-    <br><br>
-    <!---------------------------------Skills section------------------------------------->
-      <section id="skills" class="skills">
-      <div class="heading">
-        <h1>Skills</h1>
-        <h4>Highlighting my technical skills and expertise gained from a range of projects and experiences</h4>
-      </div>
-
-      <div class="skills-collections">
-        <div class="skill-card front">
-          <div class="icon-wrapper">
-            <img src="img/Project Icons/React-Head.png" alt="React Icon" />
-          </div>
-          <h3>Frontend</h3>
-          <ul>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/html.png" /><h5> HTML</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/css.png" /><h5> CSS</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/js.png" /><h5> JavaScript</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/React.png" /><h5> React</h5></li>
-            </div>
-            
-            <div class="skill-items">
-              <li><img src="img/Project Icons/Bootstrap.png" /><h5>Bootstrap</h5></li>
-            </div>
-            
-          </ul>
-        </div>
-
-        <div class="skill-card back">
-          <div class="icon-wrapper">
-            <img src="img\Project Icons\big_asp.png" alt="Firebase Icon" />
-          </div>
-          <h3>Backend</h3>
-          <ul>
-            <div class="skill-items">
-              <li><img src="img\Project Icons\asp.png" /><h5>ASP.NET</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img\Project Icons\c_sharp.png" /><h5>C#</h5></li>
-            </div>
-            
-            <div class="skill-items">
-              <li><img src="img/Project Icons/php.png" /><h5>PHP</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img\Project Icons\Mysql.png" /><h5>MySQL</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/Firebase.png" /><h5>Firebase</h5></li>
-            </div>
-            
-          </ul>
-        </div>
-
-        <div class="skill-card lang">
-          <div class="icon-wrapper">
-            <img src="img/Project Icons/Java-Head.png" alt="Java Icon" />
-          </div>
-          <h3>Languages</h3>
-          <ul>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/java.png" /><h5>Java</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img\Project Icons\c_sharp.png" /><h5>C#</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/js.png" /><h5>JavaScript</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/php.png" /><h5>PHP</h5></li>
-            </div>
-            
-          </ul>
-        </div>
-
-        <div class="skill-card tools">
-          <div class="icon-wrapper">
-            <img src="img/Project Icons/Github-Head.png" alt="GitHub Icon" />
-          </div>
-          <h3>Tools</h3>
-          <ul>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/Git.png" /><h5>Git</h5></li>
-            </div>
-            <div class="skill-items">
-              <li><img src="img/Project Icons/Github.png" /><h5>GitHub</h5></li>
-            </div>
-            
-            <div class="skill-items">
-              <li><img src="img/Project Icons/vercel.png" /><h5>Vercel</h5></li>
-            </div>
-           
-            
-            <div class="skill-items">
-              <li><img src="img/Project Icons/icons8-github-copilot-96.png" /><h5>Github Copilot</h5></li>
-            </div>
-          </ul>
-        </div>
-      </div>
-      </section>
-    <br><br><br>
-    <hr style="border: 1px solid #FFCB61;margin-top: 32px; width: 50%; margin: 20px auto;" />
-    <br><br><br>
-    <!-----------------Experience--------------------->
-    <section id="Experience" class="experience">
-      <div class="exp-wrapper">
-        <div class="heading">
-          <h1>Experience</h1>
-          <hr style="border: 1px solid #FFCB61; width: 10%;" />
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-item ">
-            <div class="icon-wrapper">
-              <img src="img/Project Icons/CC-logo.png" alt="GitHub Icon" />
-            </div>
-            <div class="content">
-              <h2>CodeClause PVT LTD</h2>
-              <h4>[ Mar '25  - Apr '25 ]</h4>
-              <ul class="inten-details">
-                <li>- Completed an internship as a Web Developer at CodeClause</li><br/>
-                <li>- Completed all assign projects with punctuality and dedication</li><br/>
-                <li>- Received Certificate and LOR upon completion</li><br/>
-              </ul>
-            </div>
-            
-          </div>
-
-          <div class="timeline-item ">
-            <div class="icon-wrapper">
-              <img src="img/Project Icons/Google-Cloud.png" style="width: 130px;" alt="GitHub Icon" />
-            </div>
-            <div class="content">
-              <h2>Google Cloud Arcade</h2>
-              <h4>[ Jun '24  - Dec '25 ]</h4>
-              <ul class="inten-details">
-                <li>- Participated in Google Cloud Arcade program 2024</li><br/>
-                <li>- Achieved Standard Milestone in Google Cloud Arcade</li><br/>
-                <li>- Developed skills in Google Cloud Platform technologies</li><br/>
+            <div class="social-block">
+              <h4 class="follow-title mono">CONNECT WITH ME</h4>
+              <ul class="follow-me">
+                <li><a href="https://www.linkedin.com/in/riyanka-sarkar-9473901b5/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                <li><a href="https://github.com/riyankasarkar" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+                <li><a href="mailto:msriyankasarkar@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+                <li><a href="https://www.instagram.com/ms.artexplorer/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
               </ul>
             </div>
           </div>
 
-          <div class="timeline-item left">
-            <div class="icon-wrapper">
-              <img src="img/Project Icons/gema.jpg" style="height: 60px; width: 60px;" alt="GitHub Icon" />
-            </div>
-            <div class="content">
-              <h2>GEMA</h2>
-              <h4>[ May '24  - Jun '24 ]</h4>
-              <ul class="inten-details">
-                <li>- Joined as Web designer intern</li><br/>
-                <li>- Gained hands-on experience with web development techniques and contributed to enhancing website design and user experience</li><br/>
-                <li style="text-align: left;">- Enhanced website design and user experience through collaborative UI development.</li><br/>
-              </ul>
-            </div>
-            
-          </div>
-        </div>
-
-      </div>
-    </section>
-    <div class="linear__icon" style="margin-top: 30px; margin-bottom: 30px;">
-        <i class="fa fa-angle-double-down"></i>
-    </div>
-    <!-----------------Projects------------------------->
-    <section id="projects" class="projects">
-      <div class="projects-wrapper">
-        <div class="heading">
-          <h1>Projects</h1>
-          <hr style="border: 1px solid #FFCB61; width: 10%;" />
-        </div>
-        <div class="project-collections">
-          <!-------------------------------Project 1----------------------------------------->
-          <div class="project-item">
-            <div class="project-image">
-              <img src="img/Project-SS/QuickInvo.png"/>
-            </div>
-            <div class="project-details">
-              <h1>QuickInvo - Dynamic APP</h1>
-              <div class="tech-use">
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/React.png" /><h5> React</h5></li>
-                </div> 
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/Firebase.png" /><h5> Firebase</h5></li>
-                </div>
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/Firebase.png" /><h5> Firebase Hosting</h5></li>
-                </div>
+          <div class="contact-form-panel glass-panel spotlight-card" data-reveal="right">
+            <form id="contact-form" class="contact-form" novalidate>
+              <div class="field-group">
+                <input type="text" id="subject" name="title" placeholder=" " required />
+                <label for="subject">Subject</label>
               </div>
-              <ul class="project-list">
-                  <li>- Phone/email Authentication with Firebase</li>
-                  <li>- Create and manage invoices</li>
-                  <li>- Export invoices as downloadable PDFs</li>
-                  <li>- Dashboard with business insights using Recharts</li>
-                  <li>- User-specific data storage (FireStore integration)</li>
-              </ul>
-              <div class="tech-use">
-                <div class="skill-items" style="width: 140px;">
-                    <a href="https://invoice-app-8c9f3.web.app/">
-                      <li><img src="img/Project Icons/web.png" /><h5>Live View</h5></li>
-                    </a>
-                </div>
-
-                <div class="skill-items" style="width: 140px;">
-                  <a href="https://github.com/riyankasarkar/quickInvo"style="text-decoration:none; color:inherit;" target="_blank">
-                    <li><img src="img/Project Icons/Github.png" /><h5>View Code</h5></li>
-                  </a>
-                </div>
+              <div class="field-group">
+                <input type="text" id="name" name="name" placeholder=" " required />
+                <label for="name">Your Name</label>
               </div>
-            </div>
-          </div>
-          <!-------------------------------Project 2----------------------------------------->
-          <div class="project-item">
-            <div class="project-image">
-              <img src="img/Project-SS/shoeswap.png"/>
-            </div>
-            <div class="project-details">
-              <h1>ShoeSwap-Shoe Reselling Platform </h1>
-              <div class="tech-use">
-                <div class="skill-items" style="width: 125px;">
-                  <li><img src="img/Project Icons/Bootstrap.png" /><h5>Bootstrap</h5></li>
-                </div> 
-                <div class="skill-items" style="width: 125px;">
-                  <li><img src="img/Project Icons/js.png" /><h5>JavaScript</h5></li>
-                </div>
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/Mysql.png" /><h5>MySQL</h5></li>
-                </div>
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/php.png" /><h5>PHP</h5></li>
-                </div>
-                
+              <div class="field-group">
+                <input type="email" id="email" name="email" placeholder=" " required />
+                <label for="email">Your Email</label>
               </div>
-              <ul class="project-list">
-                  <li>- Registration and login functionalities for both sellers and buyers</li>
-                  <li>- Sellers can monitor and manage their stocks and pending orders</li>
-                  <li>- Users can purchase their products and monitor order history and delivery status</li>
-                  <li>- System will prevent sellers from uploading any inappropriate or explicit images</li>
-              </ul>
-              <div class="tech-use">
-                <div class="skill-items" style="width: 140px;">
-                    <a href="https://shoeswap.free.nf/?i=1" style="text-decoration: none;  color: inherit;" target="_blank">
-                      <li><img src="img/Project Icons/web.png" /><h5>Live View</h5></li>
-                    </a>
-                </div>
-
-                <div class="skill-items" style="width: 140px;">
-                  <a href="https://github.com/riyankasarkar/shoeswap-latest"style="text-decoration:none; color:inherit;" target="_blank">
-                    <li><img src="img/Project Icons/Github.png" /><h5>View Code</h5></li>
-                  </a>
-                </div>
+              <div class="field-group">
+                <textarea id="message" name="message" rows="5" placeholder=" " required></textarea>
+                <label for="message">Your Message</label>
               </div>
-            </div>
-          </div>
-
-          <!-------------------------------Project 3----------------------------------------->
-          <div class="project-item">
-            <div class="project-image">
-              <img src="img/Project-SS/DropWise.png"/>
-            </div>
-            <div class="project-details">
-              <h1>DropWise - File Uploading Platform </h1>
-              <div class="tech-use">
-                <div class="skill-items" style="width: 125px;">
-                  <li><img src="img/Project Icons/Bootstrap.png" /><h5>Bootstrap</h5></li>
-                </div> 
-                <div class="skill-items" style="width: 125px;">
-                  <li><img src="img/Project Icons/js.png" /><h5>JavaScript</h5></li>
-                </div>
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/Mysql.png" /><h5>MySQL</h5></li>
-                </div>
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/php.png" /><h5>PHP</h5></li>
-                </div>
-                
-              </div>
-              <ul class="project-list">
-                  <li>- Securely share files with unique links and password protection</li>
-                  <li>- Set expiry dates to restrict access after a specified period</li>
-                  <li>- Supports various file types, including images and documents</li>
-                  <li>- Built with a clean and responsive Bootstrap UI</li>
-              </ul>
-              <div class="tech-use">
-               
-
-                <div class="skill-items" style="width: 140px;">
-                  <a href="https://github.com/riyankasarkar/CodeClauseInternship_-File-Sharing-Platform"style="text-decoration:none; color:inherit;" target="_blank">
-                    <li><img src="img/Project Icons/Github.png" /><h5>View Code</h5></li>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-------------------------------Project 3----------------------------------------->
-          <div class="project-item">
-            <div class="project-image">
-              <img src="img/Project-SS/vacation-rental.png"/>
-            </div>
-            <div class="project-details">
-              <h1>Vacation Rental- Hotel Booking System </h1>
-              <div class="tech-use">
-                <div class="skill-items" style="width: 125px;">
-                  <li><img src="img/Project Icons/Bootstrap.png" /><h5>Bootstrap</h5></li>
-                </div> 
-                <div class="skill-items" style="width: 125px;">
-                  <li><img src="img/Project Icons/js.png" /><h5>JavaScript</h5></li>
-                </div>
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/Mysql.png" /><h5>MySQL</h5></li>
-                </div>
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/php.png" /><h5>PHP</h5></li>
-                </div>
-                
-              </div>
-              <ul class="project-list">
-                  <li>- Allowed users to create and manage their profiles</li>
-                  <li>- Two-Step Verification Enhanced security with an additional verification step</li>
-                  <li>- Supports various file types, including images and documents</li>
-                  <li>- Real-time Booking Management,Updated booking status and room availability. </li>
-              </ul>
-              <div class="tech-use">
-              
-                <div class="skill-items" style="width: 140px;">
-                  <a href="https://github.com/riyankasarkar/Vacation-Rental"style="text-decoration:none; color:inherit;" target="_blank">
-                    <li><img src="img/Project Icons/Github.png" /><h5>View Code</h5></li>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-------------------------------Project 4----------------------------------------->
-          <div class="project-item">
-            <div class="project-image">
-              <img src="img/Project-SS/MusicMate (1).png"/>
-            </div>
-            <div class="project-details">
-              <h1>MusicMate- Music player </h1>
-              <div class="tech-use">
-                <div class="skill-items" style="width: 125px;">
-                  <li><img src="img/Project Icons/wordpress.png" /><h5>Wordpress</h5></li>
-                </div> 
-                
-                <div class="skill-items" style="width: 120px;">
-                  <li><img src="img/Project Icons/js.png" /><h5>JavaScript</h5></li>
-                </div>
-                <div class="skill-items" style="width: 110px;">
-                  <li><img src="img/Project Icons/Mysql.png" /><h5>MySQL</h5></li>
-                </div>
-                <div class="skill-items" style="width: 100px;">
-                  <li><img src="img/Project Icons/php.png" /><h5>PHP</h5></li>
-                </div>
-                
-              </div>
-              <ul class="project-list">
-                  <li>- allows users to play, pause, and skip tracks</li>
-                  <li>- Create Palylist and Control volumn</li>
-                  <li>- Fully Responsive Design</li>
-                  <li>- Easy Installation </li>
-              </ul>
-              <div class="tech-use">
-              
-                <div class="skill-items" style="width: 140px;">
-                  <a href="https://github.com/riyankasarkar/CodeClauseInternship_Music-Player"style="text-decoration:none; color:inherit;" target="_blank">
-                    <li><img src="img/Project Icons/Github.png" /><h5>View Code</h5></li>
-                  </a>
-                </div>
-              </div>
-            </div>
+              <button type="submit" class="btn btn-primary btn-submit magnetic" id="submitBtn">
+                <span class="btn-label">Send Message</span>
+                <i class="fa-solid fa-paper-plane"></i>
+                <span class="btn-sheen" aria-hidden="true"></span>
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
-    <br><br><br>
-    <hr style="border: 1px solid #FFCB61;margin-top: 32px; width: 50%; margin: 20px auto;" />
-    <br><br><br>
+  </main>
 
-    <!-----------------------Contact------------------------------------>
-   <section id="contact" class="contact">
-      <div class="contact-wrapper">
-        <div class="heading">
-          <h1>Contact me</h1>
-          <hr style="border: 1px solid #FFCB61; width: 10%;" />
-        </div>
+  <!-- CINEMATIC FOOTER -->
+  <footer class="cinema-footer">
+    <div class="footer-waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path class="wave-back" d="M0,74 C240,145 480,10 720,74 C960,138 1200,15 1440,80 L1440,160 L0,160 Z"></path>
+        <path class="wave-mid" d="M0,98 C320,30 640,150 960,82 C1180,38 1330,68 1440,94 L1440,160 L0,160 Z"></path>
+        <path class="wave-front" d="M0,118 C280,82 560,148 840,112 C1120,76 1300,118 1440,108 L1440,160 L0,160 Z"></path>
+      </svg>
+    </div>
 
-        <form id="contact-form" class="contact-form">
-          <input type="text" name="title" placeholder="Subject" required>
-          <input type="text" id="name" name="name" placeholder="Your Name" required />
-          <input type="email" id="email" name="email" placeholder="Your Email" required />
-          <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
-          <button type="submit">Send Message</button>
-        </form>
+    <div class="footer-content">
+      <div class="container footer-inner">
+        <a href="#Home" class="footer-logo" aria-label="Back to top">
+          <img src="img/logo.png" alt="Riyanka Sarkar" />
+        </a>
 
-
-        <h3 class="follow-title">Connect with me in</h3>
-        <ul class="follow-me">
-          <li><a href="https://www.linkedin.com/in/riyanka-sarkar-9473901b5/" target="_blank"><i class="fa-brands fa-linkedin"></i></a></li>
-          <li><a href="https://github.com/riyankasarkar" target="_blank"><i class="fa-brands fa-github"></i></a></li>
-          <li><a href="mailto:msriyankasarkar@gmail.com"><i class="fa-solid fa-envelope"></i></a></li>
-          <li><a href="https://www.instagram.com/ms.artexplorer/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
-        </ul>
-      </div>
-    </section>
-
-    
-    <!--------------------------Footer-------------------------------------->
-    <footer class="image-footer">
-      <img src="img/Footer.png" alt="Footer" class="footer-image">
-      <div class="footer-text">
         <ul class="footer-list">
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
@@ -577,92 +813,96 @@
           <li><a href="#contact">Contact</a></li>
         </ul>
 
-        <p>© 2025 Riyanka Sarkar. All rights reserved.</p>
+        <div class="footer-bottom">
+          <p class="mono">© 2025 Riyanka Sarkar. All rights reserved.</p>
+          <a href="#Home" class="back-to-top magnetic" aria-label="Scroll back to top">
+            <i class="fa-solid fa-arrow-up"></i>
+          </a>
+        </div>
       </div>
-    </footer>
+    </div>
+  </footer>
 
-    
-    <script>
-      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-          e.preventDefault();
-          const target = document.querySelector(this.getAttribute('href'));
-          if (target) {
-            target.scrollIntoView({ behavior: 'smooth' });
-          }
-        });
-      });
-    </script>
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Project screenshot preview">
+    <div class="lightbox-backdrop" id="lightboxCloseBackdrop"></div>
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close preview">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img src="" alt="" id="lightboxImg" />
+      <p class="lightbox-caption mono" id="lightboxCaption"></p>
+    </div>
+  </div>
 
-    <script>
-    const toggle = document.getElementById("menuToggle");
-    const menu = document.getElementById("navMenu");
-    const navbar = document.getElementById("navbar");
-    const navLinks = document.querySelectorAll(".nav-menu a");
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 
-    // Toggle menu open/close
-    toggle.addEventListener("click", () => {
-      menu.classList.toggle("show");
-    });
+  <!-- EMAILJS MODULE -->
+  <script type="module">
+    import { init, send } from 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm';
 
-    // Scroll shadow effect
-    window.addEventListener("scroll", () => {
-      if (window.scrollY > 20) {
-        navbar.classList.add("scroll-shadow");
+    init('moruyCh0lDqn5a48s');
+
+    const form = document.getElementById('contact-form');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnLabel = submitBtn.querySelector('.btn-label');
+
+    const notify = (msg, type = 'info') => {
+      if (window.showToast) {
+        window.showToast(msg, type);
       } else {
-        navbar.classList.remove("scroll-shadow");
+        alert(msg);
+      }
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const title = form.querySelector('input[name="title"]').value.trim();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      const nameRegex = /^[A-Za-z\s]+$/;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!title || !name || !email || !message) {
+        notify('All fields are mandatory.', 'error');
+        return;
       }
 
-      // Active link on scroll
-      const sections = document.querySelectorAll("section");
-      let current = "";
-      sections.forEach(section => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        if (pageYOffset >= top - 100) {
-          current = section.getAttribute("id");
-        }
-      });
+      if (!nameRegex.test(name)) {
+        notify('Name should contain only alphabets.', 'error');
+        return;
+      }
 
-      navLinks.forEach(link => {
-        link.classList.remove("active");
-        if (link.getAttribute("href") === `#${current}`) {
-          link.classList.add("active");
-        }
-      });
-    });
+      if (!emailRegex.test(email)) {
+        notify('Please enter a valid email address.', 'error');
+        return;
+      }
 
-    // Active link on click
-    navLinks.forEach(link => {
-      link.addEventListener("click", () => {
-        navLinks.forEach(el => el.classList.remove("active"));
-        link.classList.add("active");
-        menu.classList.remove("show"); // Auto close on mobile
-      });
+      submitBtn.disabled = true;
+      submitBtn.classList.add('is-loading');
+      btnLabel.textContent = 'Sending...';
+
+      send('service_t5j39sp', 'template_km2b8jt', { title, name, email, message })
+        .then(() => {
+          notify('Message sent successfully! I will reply soon.', 'success');
+          form.reset();
+        })
+        .catch((error) => {
+          console.error('EmailJS Error:', error);
+          notify('Failed to send message. Please try again.', 'error');
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('is-loading');
+          btnLabel.textContent = 'Send Message';
+        });
     });
   </script>
 
-
-
-
-  <script>
-    const titles = [
-      ".NET Developer",
-      "Frontend Developer",
-      "Full Stack Developer"
-      
-    ];
-    let current = 0;
-    const titleEl = document.getElementById("animatedTitle");
-
-    setInterval(() => {
-      titleEl.classList.remove("fade-in");
-      void titleEl.offsetWidth; // trigger reflow
-      current = (current + 1) % titles.length;
-      titleEl.textContent = titles[current];
-      titleEl.classList.add("fade-in");
-    }, 2000);
-  </script>
-
+  <script src="script.js"></script>
 </body>
 </html>

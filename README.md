@@ -1,14 +1,14 @@
 # 🌐 Riyanka Sarkar Portfolio
 
 ## 👩‍💻 About Me
-Detail-oriented MCA student and aspiring Full-Stack Developer skilled in ASP.NET, C#, React, and modern web technologies.
+Detail-oriented MCA student and aspiring Full-Stack Developer skilled in ASP.NET, C++, React, and modern web technologies.
 
 ## 🚀 Live Demo
 🔗 https://your-portfolio-link.vercel.app/
 
 ## 🛠 Tech Stack
 - Frontend: HTML, CSS, Bootstrap, JavaScript, React
-- Backend: ASP.NET, C#
+- Backend: ASP.NET, C++
 - Database: MySQL, Firebase
 
 ## 📂 Projects
